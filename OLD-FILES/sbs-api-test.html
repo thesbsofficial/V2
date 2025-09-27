@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBS Dublin Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #1a1a1a; color: white; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .status { padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .success { background: #2d5a27; }
+        .error { background: #8b2635; }
+        .loading { background: #404040; }
+        button { background: #e76f51; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin: 5px; }
+        button:hover { background: #d55a3a; }
+        pre { background: #2a2a2a; padding: 15px; border-radius: 5px; overflow-x: auto; }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #444; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏷️ SBS Dublin Streetwear - API Test</h1>
+        
+        <div class="test-section">
+            <h2>API Connection Status</h2>
+            <div id="api-status" class="status loading">Testing API connection...</div>
+            <button onclick="testAPIConnection()">Test API</button>
+        </div>
+        
+        <div class="test-section">
+            <h2>SBS Taxonomy</h2>
+            <div id="taxonomy-status" class="status loading">Loading taxonomy...</div>
+            <button onclick="loadTaxonomy()">Load Taxonomy</button>
+            <pre id="taxonomy-data" style="display:none;"></pre>
+        </div>
+        
+        <div class="test-section">
+            <h2>Lead Submission Test</h2>
+            <div id="lead-status" class="status loading">Ready to test...</div>
+            <button onclick="testLeadSubmission()">Test Lead Capture</button>
+            <pre id="lead-response" style="display:none;"></pre>
+        </div>
+        
+        <div class="test-section">
+            <h2>System Statistics</h2>
+            <div id="stats-status" class="status loading">Loading stats...</div>
+            <button onclick="loadStats()">Load Stats</button>
+            <pre id="stats-data" style="display:none;"></pre>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:9600';
+        
+        async function testAPIConnection() {
+            const statusEl = document.getElementById('api-status');
+            statusEl.textContent = 'Testing...';
+            statusEl.className = 'status loading';
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/health`);
+                if (response.ok) {
+                    const data = await response.json();
+                    statusEl.textContent = `✅ API Connected - Version: ${data.version}, Integration: ${data.integration}`;
+                    statusEl.className = 'status success';
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                statusEl.textContent = `❌ API Connection Failed: ${error.message}`;
+                statusEl.className = 'status error';
+            }
+        }
+        
+        async function loadTaxonomy() {
+            const statusEl = document.getElementById('taxonomy-status');
+            const dataEl = document.getElementById('taxonomy-data');
+            
+            statusEl.textContent = 'Loading...';
+            statusEl.className = 'status loading';
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/taxonomy`);
+                if (response.ok) {
+                    const data = await response.json();
+                    statusEl.textContent = `✅ Taxonomy Loaded - Categories: ${Object.keys(data.categories).length}, Version: ${data.version}`;
+                    statusEl.className = 'status success';
+                    dataEl.textContent = JSON.stringify(data, null, 2);
+                    dataEl.style.display = 'block';
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                statusEl.textContent = `❌ Taxonomy Load Failed: ${error.message}`;
+                statusEl.className = 'status error';
+            }
+        }
+        
+        async function testLeadSubmission() {
+            const statusEl = document.getElementById('lead-status');
+            const responseEl = document.getElementById('lead-response');
+            
+            statusEl.textContent = 'Testing lead submission...';
+            statusEl.className = 'status loading';
+            
+            const testLead = {
+                name: 'Test User',
+                email: 'test@example.com',
+                phone: '085-123-4567',
+                address: 'Dublin 2',
+                interest: 'Dublin Hoodie - Test Item',
+                consent: true,
+                source: 'api-test'
+            };
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/leads`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(testLead)
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    statusEl.textContent = `✅ Lead Submitted - ID: ${data.leadId}, SBS Match: ${data.sbs_match}`;
+                    statusEl.className = 'status success';
+                } else {
+                    statusEl.textContent = `❌ Lead Submission Failed: ${data.error || 'Unknown error'}`;
+                    statusEl.className = 'status error';
+                }
+                
+                responseEl.textContent = JSON.stringify(data, null, 2);
+                responseEl.style.display = 'block';
+                
+            } catch (error) {
+                statusEl.textContent = `❌ Lead Submission Error: ${error.message}`;
+                statusEl.className = 'status error';
+            }
+        }
+        
+        async function loadStats() {
+            const statusEl = document.getElementById('stats-status');
+            const dataEl = document.getElementById('stats-data');
+            
+            statusEl.textContent = 'Loading...';
+            statusEl.className = 'status loading';
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/stats`);
+                if (response.ok) {
+                    const data = await response.json();
+                    statusEl.textContent = `✅ Stats Loaded - Total Leads: ${data.total_leads}, SBS Matches: ${data.sbs_matches}`;
+                    statusEl.className = 'status success';
+                    dataEl.textContent = JSON.stringify(data, null, 2);
+                    dataEl.style.display = 'block';
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                statusEl.textContent = `❌ Stats Load Failed: ${error.message}`;
+                statusEl.className = 'status error';
+            }
+        }
+        
+        // Auto-run tests on page load
+        window.addEventListener('load', async () => {
+            await new Promise(resolve => setTimeout(resolve, 1000)); // Wait 1 second
+            await testAPIConnection();
+            await loadTaxonomy();
+            await loadStats();
+        });
+    </script>
+</body>
+</html>

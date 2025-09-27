@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dublin Streetwear • SBS (Media Hub Style)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Media Hub style enhancements for image handling */
+        .slide {
+            background-color: #181824 !important;
+            position: relative;
+            min-height: 500px;
+        }
+        
+        .slide-overlay {
+            background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(26,26,46,0.8));
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1;
+        }
+        
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            padding: 60px 20px;
+            text-align: center;
+            color: white;
+        }
+        
+        /* SBS Tag styles (Media Hub inspired) */
+        .sbs-tag-featured {
+            background: #D4AF37 !important;
+            color: #000 !important;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+        
+        .sbs-tag-new {
+            background: #00ff41 !important;
+            color: #000 !important;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+        
+        .sbs-tag-trending {
+            background: #a78bfa !important;
+            color: #fff !important;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+        
+        .sbs-tag-staff-picks {
+            background: #f59e0b !important;
+            color: #000 !important;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+        
+        /* Media Hub style loading indicator */
+        .loading-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.8);
+            color: #00ff41;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-family: 'Courier New', monospace;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .loading-indicator.show {
+            display: block;
+        }
+        
+        /* Better image fallback styles */
+        .slide {
+            background-size: contain !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+        }
+        
+        /* Media Hub style console info */
+        .debug-info {
+            position: fixed;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(0,0,0,0.9);
+            color: #00ff41;
+            padding: 10px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 10px;
+            z-index: 999;
+            max-width: 300px;
+            display: none;
+        }
+        
+        .debug-info.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading indicator (Media Hub style) -->
+    <div class="loading-indicator" id="loading">
+        🚀 Loading SBS Dublin...
+    </div>
+    
+    <!-- Debug info (Media Hub style) -->
+    <div class="debug-info" id="debug-info">
+        <div>SBS Dublin Streetwear (Media Hub Style)</div>
+        <div>API: <span id="api-status">Checking...</span></div>
+        <div>Images: <span id="image-status">Loading...</span></div>
+        <div>Press 'D' to toggle debug info</div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>Dublin Streetwear</h1>
+                <span class="sbs-badge">SBS Enhanced • Media Hub Style</span>
+            </div>
+            <button class="contact-btn" onclick="openModal()">Get In Touch</button>
+        </div>
+    </header>
+
+    <!-- Hero Carousel -->
+    <main class="main">
+        <section class="hero">
+            <div class="container">
+                <h2 class="hero-title">Dublin's Streetwear <span class="accent">Revolution</span></h2>
+                <p class="hero-subtitle">Exclusive drops for Dublin men. SBS-curated, locally sourced. <br>
+                <small style="color: #D4AF37;">Enhanced with Media Hub technology</small></p>
+                
+                <div class="carousel" id="carousel">
+                    <div class="carousel-slides" id="slides">
+                        <!-- Slides loaded by JavaScript with Media Hub style handling -->
+                    </div>
+                    <button class="carousel-btn prev" onclick="prevSlide()">‹</button>
+                    <button class="carousel-btn next" onclick="nextSlide()">›</button>
+                    <div class="carousel-dots" id="dots"></div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px; color: #00ff41; font-family: 'Courier New', monospace; font-size: 12px;">
+                    ⌨️ Use arrow keys to navigate • Space to contact • H for help
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Contact Modal -->
+    <div class="modal" id="contact-modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h3>Get This Piece</h3>
+            <form id="contact-form" onsubmit="submitLead(event)">
+                <div class="form-group">
+                    <label>Your Name *</label>
+                    <input type="text" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Phone (Dublin format) *</label>
+                    <input type="tel" name="phone" placeholder="+353 1 XXX XXXX" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Dublin Address *</label>
+                    <textarea name="address" placeholder="Your Dublin address for delivery..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Interest</label>
+                    <input type="text" name="interest" placeholder="Which piece interests you?">
+                </div>
+                
+                <div class="form-group checkbox">
+                    <input type="checkbox" name="consent" id="consent" required>
+                    <label for="consent">I consent to SBS contacting me about Dublin streetwear drops *</label>
+                </div>
+                
+                <button type="submit" class="submit-btn">Send Interest</button>
+            </form>
+            
+            <div id="success-msg" style="display: none;">
+                <h3>✅ Interest Sent!</h3>
+                <p>Thanks! We'll contact you about this Dublin piece via WhatsApp or Instagram.</p>
+                <p><small style="color: #00ff41;">Building Dublin's streetwear empire together!</small></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script-media-hub-style.js"></script>
+    <script>
+        // Media Hub style debug functionality
+        let debugVisible = false;
+        
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'd' || event.key === 'D') {
+                debugVisible = !debugVisible;
+                document.getElementById('debug-info').className = debugVisible ? 'debug-info show' : 'debug-info';
+            }
+        });
+        
+        // Show loading indicator initially
+        document.getElementById('loading').className = 'loading-indicator show';
+        
+        // Hide loading after page loads
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loading').className = 'loading-indicator';
+                document.getElementById('image-status').textContent = 'Ready';
+            }, 2000);
+        });
+        
+        // Update API status in debug
+        async function updateDebugStatus() {
+            try {
+                const response = await fetch('http://localhost:9600/api/health');
+                if (response.ok) {
+                    document.getElementById('api-status').textContent = 'Connected ✅';
+                } else {
+                    document.getElementById('api-status').textContent = 'Not responding ⚠️';
+                }
+            } catch {
+                document.getElementById('api-status').textContent = 'Offline ❌';
+            }
+        }
+        
+        // Update debug status every 10 seconds
+        setInterval(updateDebugStatus, 10000);
+        setTimeout(updateDebugStatus, 1000);
+    </script>
+</body>
+</html>

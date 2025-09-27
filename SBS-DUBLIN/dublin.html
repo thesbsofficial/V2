@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dublin Streetwear • SBS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=20250927">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>Dublin Streetwear</h1>
+                <span class="sbs-badge">SBS Showcase</span>
+            </div>
+            <button class="contact-btn" type="button" onclick="focusQuickCard()">Quick Contact Card</button>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="hero" id="hero">
+            <div class="container hero-layout">
+                <div class="hero-copy">
+                    <p class="hero-eyebrow">Live from the SBS vault • Dublin only</p>
+                    <h2 class="hero-title">Hold the drop before it disappears</h2>
+                    <p class="hero-subtitle">Tap the quick contact card and we&rsquo;ll lock the piece for you. Phone, IG, or Snap &mdash; whatever keeps it personal.</p>
+                    <ul class="hero-highlights">
+                        <li><span>🕒</span> 30-second contact card</li>
+                        <li><span>📍</span> Dublin-only same day moves</li>
+                        <li><span>💬</span> Personal follow-up via WhatsApp or DMs</li>
+                    </ul>
+                    <div class="hero-actions">
+                        <button class="hero-primary" type="button" onclick="focusQuickCard()">Lock my interest</button>
+                        <button class="hero-secondary" type="button" onclick="document.getElementById('carousel').scrollIntoView({ behavior: 'smooth', block: 'center' })">Browse the drops</button>
+                    </div>
+                </div>
+
+                <aside class="quick-card" id="lead-card">
+                    <div class="quick-card-header">
+                        <h3>Quick Contact Card</h3>
+                        <p>Drop your best contact and we&rsquo;ll reply from the SBS crew within hours.</p>
+                    </div>
+
+                    <div class="selected-item" id="selected-item" hidden></div>
+
+                    <form id="lead-form" autocomplete="off">
+                        <div id="form-errors" class="form-errors" hidden></div>
+
+                        <div class="field-group">
+                            <label for="first-name">Name *</label>
+                            <input id="first-name" name="name" type="text" placeholder="First name" autocomplete="given-name" required>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field-group">
+                                <label for="phone">Irish mobile</label>
+                                <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="089 6xx xxxx" autocomplete="tel">
+                                <small class="field-hint">Type it naturally &mdash; we&rsquo;ll tidy it to +353 after you finish.</small>
+                            </div>
+                            <div class="field-group">
+                                <label for="instagram">IG / Snap</label>
+                                <input id="instagram" name="instagram" type="text" placeholder="@handle" autocomplete="off">
+                                <small class="field-hint">Optional if you prefer DMs.</small>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="address">Dublin address *</label>
+                            <input id="address" name="address" type="text" placeholder="Street + area" autocomplete="off" data-autofilled="false" required>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="postcode">Postcode / Eircode</label>
+                            <input id="postcode" name="postcode" list="dublin-postcodes" placeholder="D02 / D24 / A94" autocomplete="off" spellcheck="false">
+                            <small id="postcode-hint" class="field-hint" aria-live="polite">Helps us match you to the right delivery zone.</small>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="notes">Anything we should know? <span class="optional">(optional)</span></label>
+                            <textarea id="notes" name="interest" rows="2" placeholder="Size, colour, or the drop you saw in the carousel"></textarea>
+                        </div>
+
+                        <input type="hidden" id="selected-item-input" name="selectedItem" value="">
+
+                        <div class="consent-row">
+                            <label>
+                                <input type="checkbox" id="consent" name="consent" required>
+                                I agree SBS can contact me about this drop.
+                            </label>
+                        </div>
+
+                        <button type="submit" class="submit-btn">Send in under 30 seconds</button>
+                    </form>
+
+                    <div class="success-panel" id="lead-success" hidden>
+                        <h4>✅ Interest locked in</h4>
+                        <p id="success-message"></p>
+                        <p class="success-detail" id="success-detail"></p>
+                        <button type="button" class="success-reset" onclick="resetQuickCard()">Send another interest</button>
+                    </div>
+                </aside>
+            </div>
+
+            <div class="container hero-carousel">
+                <div class="carousel" id="carousel">
+                    <div class="carousel-slides" id="slides"></div>
+                    <button class="carousel-btn prev" type="button" aria-label="Previous drop" onclick="prevSlide()">‹</button>
+                    <button class="carousel-btn next" type="button" aria-label="Next drop" onclick="nextSlide()">›</button>
+                    <div class="carousel-dots" id="dots"></div>
+                </div>
+                <p class="image-status" id="image-status">Loading the latest SBS drops…</p>
+            </div>
+        </section>
+    </main>
+
+    <datalist id="dublin-postcodes">
+        <option value="D01">
+        <option value="D02">
+        <option value="D03">
+        <option value="D04">
+        <option value="D06">
+        <option value="D06W">
+        <option value="D07">
+        <option value="D08">
+        <option value="D09">
+        <option value="D10">
+        <option value="D11">
+        <option value="D12">
+        <option value="D13">
+        <option value="D14">
+        <option value="D15">
+        <option value="D16">
+        <option value="D17">
+        <option value="D18">
+        <option value="D20">
+        <option value="D22">
+        <option value="D24">
+        <option value="A94">
+        <option value="K36">
+        <option value="K78">
+    </datalist>
+
+    <script src="script.js?v=20250927" defer></script>
+</body>
+</html>

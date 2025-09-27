@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dublin Streetwear • SBS Direct Cloudflare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Enhanced styles for direct Cloudflare integration */
+        .slide {
+            background-color: #181824 !important;
+            position: relative;
+            min-height: 500px;
+        }
+        
+        .slide-overlay {
+            background: linear-gradient(135deg, rgba(0,0,0,0.6), rgba(26,26,46,0.7));
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1;
+        }
+        
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            padding: 60px 20px;
+            text-align: center;
+            color: white;
+        }
+        
+        /* Real Cloudflare item badge */
+        .real-item-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #D4AF37, #00ff41);
+            color: #000;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin: 8px 0;
+            text-transform: uppercase;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 5px #D4AF37; }
+            to { box-shadow: 0 0 15px #00ff41; }
+        }
+        
+        /* Size display */
+        .slide-size {
+            display: block;
+            color: #00ff41;
+            font-size: 16px;
+            margin: 8px 0;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        /* Enhanced tag styles */
+        .sbs-tag-live {
+            background: #00ff41 !important;
+            color: #000 !important;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 25px;
+            animation: pulse 2s infinite;
+            font-size: 14px;
+        }
+        
+        .sbs-tag-featured {
+            background: #D4AF37 !important;
+            color: #000 !important;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+        }
+        
+        .sbs-tag-new {
+            background: #00ff41 !important;
+            color: #000 !important;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+        }
+        
+        .sbs-tag-trending {
+            background: #a78bfa !important;
+            color: #fff !important;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+        
+        /* Debug info styling */
+        .debug-info {
+            position: fixed;
+            bottom: 15px;
+            left: 15px;
+            background: rgba(0,0,0,0.95);
+            color: #00ff41;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            z-index: 999;
+            max-width: 400px;
+            border: 2px solid #D4AF37;
+            display: none;
+        }
+        
+        .debug-info.show {
+            display: block;
+        }
+        
+        .debug-info .real-count {
+            color: #D4AF37;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .debug-info .fallback-count {
+            color: #f87171;
+        }
+        
+        .debug-info h4 {
+            color: #D4AF37;
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+        }
+        
+        /* Success indicator */
+        .cloudflare-success {
+            color: #00ff41 !important;
+            font-weight: bold;
+        }
+        
+        .cloudflare-failed {
+            color: #ff4444 !important;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- Debug info -->
+    <div class="debug-info" id="debug-info">
+        <h4>🔍 SBS Direct Cloudflare Debug</h4>
+        <div>Real Cloudflare items: <span id="real-count" class="real-count">Loading...</span></div>
+        <div>Fallback items: <span id="fallback-count" class="fallback-count">Loading...</span></div>
+        <div>Cloudflare test: <span id="cloudflare-status">Testing...</span></div>
+        <div>Total items: <span id="total-items">3</span></div>
+        <hr style="border-color: #333; margin: 10px 0;">
+        <div><strong>Your Real Image:</strong></div>
+        <div style="font-size: 10px; color: #888;">ID: 965aa707-baf6-4118-146c-97053f344b00</div>
+        <div style="font-size: 10px; color: #888;">Size: UK 10.5 • Category: BN-SHOES</div>
+        <hr style="border-color: #333; margin: 10px 0;">
+        <div><small>Press 'D' to toggle • 'T' to test Cloudflare</small></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>Dublin Streetwear</h1>
+                <span class="sbs-badge">SBS Direct Cloudflare • Your Real Items</span>
+            </div>
+            <button class="contact-btn" onclick="openModal()">Get In Touch</button>
+        </div>
+    </header>
+
+    <!-- Hero Carousel -->
+    <main class="main">
+        <section class="hero">
+            <div class="container">
+                <h2 class="hero-title">Dublin's Streetwear <span class="accent">Revolution</span></h2>
+                <p class="hero-subtitle">Exclusive drops for Dublin men. <strong>Featuring your actual Cloudflare inventory.</strong> <br>
+                <small style="color: #D4AF37;">🔥 Direct integration with your uploaded items</small></p>
+                
+                <div class="carousel" id="carousel">
+                    <div class="carousel-slides" id="slides">
+                        <!-- Direct Cloudflare items loaded by JavaScript -->
+                    </div>
+                    <button class="carousel-btn prev" onclick="prevSlide()">‹</button>
+                    <button class="carousel-btn next" onclick="nextSlide()">›</button>
+                    <div class="carousel-dots" id="dots"></div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px; color: #00ff41; font-family: 'Courier New', monospace; font-size: 12px;">
+                    ⌨️ Arrow keys: navigate • Space: contact • T: test Cloudflare • D: debug info
+                </div>
+                
+                <!-- Cloudflare info -->
+                <div style="text-align: center; margin-top: 15px; padding: 15px; background: rgba(212,175,55,0.1); border-radius: 10px; border: 1px solid #D4AF37;">
+                    <div style="color: #D4AF37; font-size: 14px; font-weight: bold;">📸 YOUR REAL CLOUDFLARE IMAGE</div>
+                    <div style="color: #00ff41; font-size: 12px; margin-top: 5px;">
+                        Item ID: 965aa707-baf6-4118-146c-97053f344b00 • UK 10.5 Sneakers
+                    </div>
+                    <div style="color: #888; font-size: 11px; margin-top: 5px;">
+                        Direct URL: imagedelivery.net/7B8CAeDtA5h1f1Dyh_X-hg/965aa707-baf6-4118-146c-97053f344b00/
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Contact Modal -->
+    <div class="modal" id="contact-modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h3>Get This Real SBS Piece</h3>
+            <form id="contact-form" onsubmit="submitLead(event)">
+                <div class="form-group">
+                    <label>Your Name *</label>
+                    <input type="text" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Phone (Dublin mobile) *</label>
+                    <input type="tel" name="phone" id="phone" value="089 6" placeholder="089 6XX XXXX" autocomplete="tel" required>
+                    <small class="field-hint">We’ll convert to +353 format automatically.</small>
+                </div>
+
+                <div class="form-group">
+                    <label>Dublin Postcode / Eircode *</label>
+                    <input type="text" name="postcode" id="postcode" list="dublin-postcodes" placeholder="D08 / D18 / A65 F4E2" maxlength="8" required>
+                    <datalist id="dublin-postcodes">
+                        <option value="D01"><option value="D02"><option value="D03"><option value="D04">
+                        <option value="D05"><option value="D06"><option value="D06W"><option value="D07">
+                        <option value="D08"><option value="D09"><option value="D10"><option value="D11">
+                        <option value="D12"><option value="D13"><option value="D14"><option value="D15">
+                        <option value="D16"><option value="D17"><option value="D18"><option value="D20">
+                        <option value="D22"><option value="D24"><option value="A94"><option value="A96">
+                        <option value="K36"><option value="K67"><option value="A65"><option value="A98">
+                    </datalist>
+                    <small id="postcode-hint" class="field-hint">Enter your Dublin district or Eircode – we’ll help fill your address.</small>
+                </div>
+
+                <div class="form-group">
+                    <label>Dublin Address *</label>
+                    <textarea name="address" id="address" placeholder="Your Dublin address for delivery..." data-autofill="true" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Interest</label>
+                    <input type="text" name="interest" placeholder="Which piece interests you?">
+                </div>
+
+                <input type="hidden" name="item" id="item-name" value="">
+                
+                <div class="form-group checkbox">
+                    <input type="checkbox" name="consent" id="consent" required>
+                    <label for="consent">I consent to SBS contacting me about this real item *</label>
+                </div>
+                
+                <button type="submit" class="submit-btn">Send Interest</button>
+            </form>
+            
+            <div id="success-msg" style="display: none;">
+                <h3>✅ Interest Sent!</h3>
+                <p>Thanks! We'll contact you about this real SBS item via WhatsApp or Instagram.</p>
+                <p><small style="color: #00ff41;">Your actual Cloudflare item awaits collection! 📦</small></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script-direct-cloudflare.js"></script>
+    <script>
+        // Debug functionality
+        let debugVisible = false;
+        
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'd' || event.key === 'D') {
+                debugVisible = !debugVisible;
+                document.getElementById('debug-info').className = debugVisible ? 'debug-info show' : 'debug-info';
+                if (debugVisible) {
+                    updateDebugInfo();
+                }
+            }
+        });
+        
+        // Auto-show debug for 5 seconds on load
+        setTimeout(() => {
+            debugVisible = true;
+            document.getElementById('debug-info').className = 'debug-info show';
+            updateDebugInfo();
+            
+            // Auto-hide after 8 seconds
+            setTimeout(() => {
+                debugVisible = false;
+                document.getElementById('debug-info').className = 'debug-info';
+            }, 8000);
+        }, 2000);
+    </script>
+</body>
+</html>

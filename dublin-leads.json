@@ -1,0 +1,65 @@
+﻿{
+    "count":  3,
+    "value":  [
+                  {
+                      "id":  "LEAD-20250927-7186",
+                      "name":  "mediahub",
+                      "email":  "fredbademosi1@icloud.com",
+                      "phone":  "+353896455445",
+                      "address":  "Drumcondra \u0026 Beaumont, Dublin 9, Dublin",
+                      "item":  "Dublin Streetwear Enquiry",
+                      "priority":  "HIGH",
+                      "source":  "Dublin Showcase",
+                      "timestamp":  "2025-09-27 03:17:36",
+                      "followUp":  "2025-09-28 03:17:36"
+                  },
+                  {
+                      "id":  "LEAD-20250927-1370",
+                      "name":  "mediahub",
+                      "email":  null,
+                      "phone":  "+353 89 966 2211",
+                      "phoneDisplay":  "089 966 2211",
+                      "instagram":  null,
+                      "address":  "50 Boroimhe Cedars, Swords, Co. Dublin",
+                      "postcode":  "K67 W838",
+                      "dublinZone":  "North County Dublin",
+                      "zoneArea":  "Co. Dublin",
+                      "eircodeLines":  [
+                                           "50 Boroimhe Cedars",
+                                           "Swords",
+                                           "Co. Dublin"
+                                       ],
+                      "interest":  "General Dublin streetwear inquiry",
+                      "selectedItem":  null,
+                      "consent":  true,
+                      "preferredContact":  "phone",
+                      "source":  "dublin-showcase",
+                      "status":  "new",
+                      "priority":  "normal",
+                      "createdAt":  "2025-09-27T04:58:35.860+01:00",
+                      "followUpDue":  "2025-09-28T04:58:35.862+01:00"
+                  },
+                  {
+                      "id":  "LEAD-20250927-4674",
+                      "name":  "hbgghfthgf6566666666445",
+                      "email":  null,
+                      "phone":  "+353 89 966 2211",
+                      "phoneDisplay":  "089 966 2211",
+                      "instagram":  null,
+                      "address":  "7uoy",
+                      "postcode":  "D24",
+                      "dublinZone":  "Dublin 24",
+                      "zoneArea":  "Tallaght",
+                      "eircodeLines":  null,
+                      "interest":  "General Dublin streetwear inquiry",
+                      "selectedItem":  null,
+                      "consent":  true,
+                      "preferredContact":  "phone",
+                      "source":  "dublin-showcase",
+                      "status":  "new",
+                      "priority":  "normal",
+                      "createdAt":  "2025-09-27T05:01:29.827+01:00",
+                      "followUpDue":  "2025-09-28T05:01:29.827+01:00"
+                  }
+              ]
+}
